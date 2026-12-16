@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Safe Tube</title>
+<style>
+:root{--bg:#f3f4f8;--card:#fff;--tx:#1b1f3b;--mu:#6b7090;--hd:#1b1f3b;--red:#f00;--ok:#1fa35b}
+@media (prefers-color-scheme:dark){:root{--bg:#12142a;--card:#1d2040;--tx:#f0f1fa;--mu:#9aa0c8;--hd:#0b0d1e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,sans-serif;min-height:100vh;padding-bottom:70px}
+header{background:var(--hd);color:#fff;padding:18px 16px;display:flex;justify-content:space-between;align-items:center}header b{font-size:22px}header span{font-size:13px;background:#fff2;padding:3px 9px;border-radius:99px}
+main{padding:14px;max-width:480px;margin:auto}.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px #0002}
+.big{width:100%;padding:20px;border:0;border-radius:16px;font-size:20px;font-weight:700;color:#fff;margin-bottom:14px}.r{background:var(--red)}.b{background:#3b5bdb}.n{background:var(--card);color:var(--tx)}
+.ok{color:var(--ok);font-weight:700;font-size:18px}small{color:var(--mu);font-size:14px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row button{flex:1;padding:14px 6px;border:2px solid #8884;background:none;color:var(--tx);border-radius:12px;font-size:16px}.row .on{background:var(--red);color:#fff;border-color:var(--red)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid #8883;padding-bottom:env(safe-area-inset-bottom,0)}nav button{flex:1;padding:10px;border:0;background:none;color:var(--mu);font-size:13px}nav b{display:block;font-size:22px;font-weight:400}nav .on{color:var(--red);font-weight:700}
+</style></head><body>
+<header><b>🛡️ Safe Tube</b><span>v3</span></header>
+<main id="m"></main><nav id="n"></nav>
+<script>
+var A=window.SafeTube||null,tab=location.hash=='#settings'?'set':'home';
+function g(f,d){try{return A?A[f]():d}catch(e){return d}}
+function go(t){tab=t;draw()}
+function yt(){location.href='https://m.youtube.com/'}
+function si(){location.href='https://accounts.google.com/ServiceLogin?service=youtube&continue='+encodeURIComponent('https://m.youtube.com/')}
+function lim(x){if(A)A.setLimit(x);draw()}
+function so(){if(A)A.signOut();draw()}
+function draw(){
+document.getElementById('n').innerHTML=[['home','🏠','Start'],['set','⚙️','Settings']].map(function(t){return '<button class="'+(t[0]==tab?'on':'')+'" onclick="go(\''+t[0]+'\')"><b>'+t[1]+'</b>'+t[2]+'</button>'}).join('');
+var L=g('getLimit',60),W=g('watchedMin',0),S=g('isSignedIn',false),h='';
+if(location.hash=='#break'&&g('limitReached',false)&&tab=='home'){h='<div class="card"><div style="font-size:48px;text-align:center">😴</div><h2 style="text-align:center">Time is up for today</h2><small>You have watched enough for today. YouTube will open again tomorrow.</small></div>'}
+else if(tab=='home'){h='<div class="card"><div class="ok">✅ Shorts are OFF</div><small>No Shorts button, no Shorts rows, no Shorts videos.</small></div><button class="big r" onclick="yt()">▶️ Open YouTube</button>'+(S?'<div class="card"><div class="ok">👤 Signed in</div><small>Your account is saved. Subscriptions are inside YouTube.</small></div>':'<button class="big b" onclick="si()">👤 Sign in with Google<br><small style="color:#fffc">Optional. Needed only for Subscriptions.</small></button>')}
+else{h='<div class="card"><b>Daily watch limit</b><div class="row">'+[[0,'Off'],[30,'30 min'],[60,'1 hour'],[120,'2 hours']].map(function(o){return '<button class="'+(L==o[0]?'on':'')+'" onclick="lim('+o[0]+')">'+o[1]+'</button>'}).join('')+'</div><small>Watched today: '+W+' min</small></div>'+(S?'<button class="big n" onclick="so()">Sign out</button>':'')+'<div class="card"><small>Safe Tube v3 • Shorts are always OFF</small></div>'}
+document.getElementById('m').innerHTML=h}
+window.onhashchange=function(){tab=location.hash=='#settings'?'set':'home';draw()};draw();
+</script></body></html>
