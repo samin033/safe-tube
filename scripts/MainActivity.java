@@ -63,6 +63,8 @@ public class MainActivity extends BridgeActivity {
     public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
       Uri u = r.getUrl();
       String h = u.getHost();
+      String sc = u.getScheme();
+      if (sc != null && !sc.equals("http") && !sc.equals("https")) return true;
       if ("localhost".equals(h)) return false;
       if (isYt(h)) {
         String p = u.getPath();
@@ -93,6 +95,18 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onPageFinished(WebView v, String url) {
       super.onPageFinished(v, url);
+      inject(v, url);
+    }
+
+    @Override
+    public void onPageCommitVisible(WebView v, String url) {
+      super.onPageCommitVisible(v, url);
+      inject(v, url);
+    }
+
+    @Override
+    public void doUpdateVisitedHistory(WebView v, String url, boolean isReload) {
+      super.doUpdateVisitedHistory(v, url, isReload);
       inject(v, url);
     }
 
