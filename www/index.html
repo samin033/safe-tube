@@ -9,7 +9,7 @@ main{padding:14px;max-width:480px;margin:auto}.card{background:var(--card);borde
 .ok{color:var(--ok);font-weight:700;font-size:18px}small{color:var(--mu);font-size:14px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row button{flex:1;padding:14px 6px;border:2px solid #8884;background:none;color:var(--tx);border-radius:12px;font-size:16px}.row .on{background:var(--red);color:#fff;border-color:var(--red)}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid #8883;padding-bottom:env(safe-area-inset-bottom,0)}nav button{flex:1;padding:10px;border:0;background:none;color:var(--mu);font-size:13px}nav b{display:block;font-size:22px;font-weight:400}nav .on{color:var(--red);font-weight:700}
 </style></head><body>
-<header><b>🛡️ Safe Tube</b><span>v5</span></header>
+<header><b>🛡️ Safe Tube</b><span>v6</span></header>
 <main id="m"></main><nav id="n"></nav>
 <script>
 if(!location.hash||location.hash=='#'){location.replace('https://m.youtube.com/')}
@@ -26,7 +26,7 @@ var L=g('getLimit',60),W=g('watchedMin',0),S=g('isSignedIn',false),h='';
 if(tab=='brk'){h='<div class="card"><div style="font-size:48px;text-align:center">😴</div><h2 style="text-align:center">Time is up for today</h2><small>You have watched enough for today. YouTube will open again tomorrow.</small></div>'}
 else{h='<button class="big r" onclick="yt()">▶️ Open YouTube</button><div class="card"><div class="ok">✅ Shorts are OFF</div><small>No Shorts button, no Shorts rows, no Shorts videos.</small></div>'
 +(S?'<div class="card"><div class="ok">👤 Signed in</div><small>Your account is saved. Subscriptions are inside YouTube.</small></div><button class="big n" onclick="so()">Sign out</button>':'<button class="big b" onclick="si()">👤 Sign in with Google<br><small style="color:#fffc">Optional. Needed only for Subscriptions.</small></button>')
-+'<div class="card"><b>Daily watch limit</b><div class="row">'+[[0,'Off'],[30,'30 min'],[60,'1 hour'],[120,'2 hours']].map(function(o){return '<button class="'+(L==o[0]?'on':'')+'" onclick="lim('+o[0]+')">'+o[1]+'</button>'}).join('')+'</div><small>Watched today: '+W+' min</small></div><div class="card"><small>Safe Tube v5 • Shorts are always OFF</small></div>'}
++'<div class="card"><b>Daily watch limit</b><div class="row">'+[[0,'Off'],[30,'30 min'],[60,'1 hour'],[120,'2 hours']].map(function(o){return '<button class="'+(L==o[0]?'on':'')+'" onclick="lim('+o[0]+')">'+o[1]+'</button>'}).join('')+'</div><small>Watched today: '+W+' min</small></div><div class="card"><small>Safe Tube v6 • Shorts are always OFF</small></div>'}
 document.getElementById('m').innerHTML=h}
 window.onhashchange=function(){tab=location.hash=='#break'?'brk':'set';draw()};draw();
 </script></body></html>
