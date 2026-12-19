@@ -11,7 +11,7 @@ open(mf, "w").write(t)
 gf = "android/app/build.gradle"
 t = open(gf).read()
 t = re.sub(r"versionCode \d+", "versionCode " + run, t)
-t = re.sub(r'versionName "[^"]*"', 'versionName "3"', t)
+t = re.sub(r'versionName "[^"]*"', 'versionName "4"', t)
 open(gf, "w").write(t)
 # 3. icons (remove adaptive xml so the PNGs are used)
 res = base + "/res"
