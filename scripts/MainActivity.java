@@ -6,6 +6,7 @@ import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
+import android.webkit.ValueCallback;
 import android.webkit.CookieManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
@@ -114,7 +115,10 @@ public class MainActivity extends BridgeActivity {
     void inject(WebView v, final String url, final boolean show) {
       if (url == null || !isYt(Uri.parse(url).getHost())) return;
       if (js.length() == 0) return;
-      v.evaluateJavascript(js, null);
+      v.evaluateJavascript("try{" + js + "\n;'ran'}catch(e){'ERR '+e.message}", new ValueCallback<String>() {
+        @Override
+        public void onReceiveValue(String r) {}
+      });
     }
   }
 
