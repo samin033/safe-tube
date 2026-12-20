@@ -5,11 +5,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
-import android.content.pm.PackageInfo;
-import android.webkit.ValueCallback;
-import android.widget.Toast;
 import android.webkit.CookieManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
@@ -45,14 +41,7 @@ public class MainActivity extends BridgeActivity {
     cm.setAcceptThirdPartyCookies(w, true);
     w.addJavascriptInterface(new Api(this), "SafeTube");
     w.setWebViewClient(new Client(getBridge()));
-    String wv = "?";
-    try {
-      if (Build.VERSION.SDK_INT >= 26) {
-        PackageInfo pi = WebView.getCurrentWebViewPackage();
-        if (pi != null) wv = pi.packageName + " " + pi.versionName;
-      }
-    } catch (Throwable e) {}
-    Toast.makeText(this, "Safe Tube v6 | android " + Build.VERSION.SDK_INT + " | webview " + wv + " | js " + js.length(), Toast.LENGTH_LONG).show();
+
   }
 
   static boolean dom(String h, String d) {
@@ -124,16 +113,8 @@ public class MainActivity extends BridgeActivity {
 
     void inject(WebView v, final String url, final boolean show) {
       if (url == null || !isYt(Uri.parse(url).getHost())) return;
-      if (js.length() == 0) {
-        if (show) Toast.makeText(MainActivity.this, "Safe Tube: script file EMPTY", Toast.LENGTH_LONG).show();
-        return;
-      }
-      v.evaluateJavascript("try{" + js + "\n;'ran'}catch(e){'ERR '+e.message}", new ValueCallback<String>() {
-        @Override
-        public void onReceiveValue(String r) {
-          if (show) Toast.makeText(MainActivity.this, "Safe Tube script: " + r + " | " + Uri.parse(url).getHost(), Toast.LENGTH_LONG).show();
-        }
-      });
+      if (js.length() == 0) return;
+      v.evaluateJavascript(js, null);
     }
   }
 
